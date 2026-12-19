@@ -1727,7 +1727,7 @@ function drawPlatformSprite(p, baseGroundY) {
       ctx.drawImage(deckImg, p.x + p.w - halfW + 4, topY, halfW, dh);
     }
     if (ready(ENV.prop_binocular)) {
-      const bh = 68;
+      const bh = 54;
       const bw = bh * (ENV.prop_binocular.naturalWidth / ENV.prop_binocular.naturalHeight);
       ctx.drawImage(ENV.prop_binocular, p.x + p.w * 0.58 - bw * 0.5, py - bh + 5, bw, bh);
     }
@@ -1785,7 +1785,7 @@ function drawTiledGrassGround(area, baseGroundY, nowMs) {
   for (const r of ravines) {
     if (ready(streamImg)) {
       const wy = baseGroundY + r.depth - 20;
-      const sh = 66;
+      const sh = 54;
       const sw = Math.round(sh * (streamImg.naturalWidth / streamImg.naturalHeight));
       ctx.save();
       ctx.beginPath();
@@ -1953,7 +1953,7 @@ function drawScene() {
   if (areaIdx === 0) {
     // AREA 01: Cabin Exterior + Painted Chimney Smoke
     if (ready(ENV.cabin_ext)) {
-      const cw = 445, ch = Math.round(cw * (ENV.cabin_ext.naturalHeight / ENV.cabin_ext.naturalWidth));
+      const cw = 356, ch = Math.round(cw * (ENV.cabin_ext.naturalHeight / ENV.cabin_ext.naturalWidth));
       drawPaintedSmoke(358, baseGroundY - ch + 26, nowMs, {
         count: 5, speed: 0.00024, driftX: 38, riseY: 96, baseScale: 0.36, maxAlpha: 0.56
       });
@@ -1962,7 +1962,7 @@ function drawScene() {
 
     // Hand-painted Porch Tea Table (3 masala chai cups + folded gold-bordered red shawl)
     if (ready(ENV.prop_tea_table)) {
-      const tw = 82, th = tw * (ENV.prop_tea_table.naturalHeight / ENV.prop_tea_table.naturalWidth);
+      const tw = 68, th = tw * (ENV.prop_tea_table.naturalHeight / ENV.prop_tea_table.naturalWidth);
       ctx.drawImage(ENV.prop_tea_table, 422 - tw * 0.5, baseGroundY - th + 6, tw, th);
       drawPaintedSmoke(404, baseGroundY - th + 14, nowMs, {
         count: 2, speed: 0.00045, driftX: 6, riseY: 20, baseScale: 0.09, maxAlpha: 0.34
@@ -1994,7 +1994,7 @@ function drawScene() {
 
     // Parked Suspicious Black 4x4 SUV + Painted Warm Tailpipe Exhaust
     if (ready(ENV.black_suv)) {
-      const sw = 290, sh = Math.round(sw * (ENV.black_suv.naturalHeight / ENV.black_suv.naturalWidth));
+      const sw = 228, sh = Math.round(sw * (ENV.black_suv.naturalHeight / ENV.black_suv.naturalWidth));
       ctx.fillStyle = 'rgba(10, 12, 16, 0.56)';
       ctx.beginPath(); ctx.ellipse(1890, baseGroundY + 4, 134, 11, 0, 0, Math.PI * 2); ctx.fill();
 
@@ -2014,7 +2014,7 @@ function drawScene() {
 
     // Hand-painted Torn Red Scarf + Silver Charm + Muddy Bootprints Clue
     if (ready(ENV.prop_scarf_clue)) {
-      const cw = 94, ch = cw * (ENV.prop_scarf_clue.naturalHeight / ENV.prop_scarf_clue.naturalWidth);
+      const cw = 64, ch = cw * (ENV.prop_scarf_clue.naturalHeight / ENV.prop_scarf_clue.naturalWidth);
       ctx.drawImage(ENV.prop_scarf_clue, 2480 - cw * 0.5, baseGroundY - ch + 11, cw, ch);
       const cg = 0.35 + Math.sin(nowMs * 0.0055) * 0.35;
       ctx.fillStyle = `rgba(248, 250, 252, ${cg})`;
@@ -2037,7 +2037,7 @@ function drawScene() {
 
     // Darkened Cabin Exterior Porch Approach (no smoke)
     if (ready(ENV.cabin_ext)) {
-      const cw = 420, ch = Math.round(cw * (ENV.cabin_ext.naturalHeight / ENV.cabin_ext.naturalWidth));
+      const cw = 356, ch = Math.round(cw * (ENV.cabin_ext.naturalHeight / ENV.cabin_ext.naturalWidth));
       ctx.save();
       ctx.filter = 'brightness(0.76) saturate(0.75)';
       ctx.drawImage(ENV.cabin_ext, 668, baseGroundY - ch + 14, cw, ch);
@@ -2046,7 +2046,7 @@ function drawScene() {
 
     // Hand-painted Shattered Clay Tea Cups on Porch Ground
     if (ready(ENV.prop_broken_cups)) {
-      const bw = 72, bh = bw * (ENV.prop_broken_cups.naturalHeight / ENV.prop_broken_cups.naturalWidth);
+      const bw = 54, bh = bw * (ENV.prop_broken_cups.naturalHeight / ENV.prop_broken_cups.naturalWidth);
       ctx.save();
       ctx.filter = 'brightness(0.82) saturate(0.80)';
       ctx.drawImage(ENV.prop_broken_cups, 920 - bw * 0.5, baseGroundY - bh + 9, bw, bh);
@@ -2055,7 +2055,7 @@ function drawScene() {
 
     // Hand-painted Half-Open Ajar Wooden Cabin Door at Threshold
     if (ready(ENV.prop_door_open)) {
-      const dh = 148, dw = Math.round(dh * (ENV.prop_door_open.naturalWidth / ENV.prop_door_open.naturalHeight));
+      const dh = 162, dw = Math.round(dh * (ENV.prop_door_open.naturalWidth / ENV.prop_door_open.naturalHeight));
       ctx.save();
       ctx.filter = 'brightness(0.78) saturate(0.76)';
       ctx.drawImage(ENV.prop_door_open, 1006, baseGroundY - dh + 7, dw, dh);
@@ -2083,7 +2083,7 @@ function drawScene() {
 
       // Hand-painted Fallen Cracked Photo Frame on Floorboards
       if (ready(ENV.prop_fallen_frame)) {
-        const fw = 64, fh = fw * (ENV.prop_fallen_frame.naturalHeight / ENV.prop_fallen_frame.naturalWidth);
+        const fw = 46, fh = fw * (ENV.prop_fallen_frame.naturalHeight / ENV.prop_fallen_frame.naturalWidth);
         ctx.drawImage(ENV.prop_fallen_frame, 1555 - fw * 0.5, baseGroundY - fh + 9, fw, fh);
       }
 
@@ -2120,7 +2120,7 @@ function drawScene() {
     rg.addColorStop(1, 'rgba(253, 230, 138, 0)');
     ctx.fillStyle = rg;
     ctx.beginPath(); ctx.arc(px, py, 28, 0, Math.PI * 2); ctx.fill();
-    const pw = 40, ph = pw * (ENV.prop_photo_pickup.naturalHeight / ENV.prop_photo_pickup.naturalWidth);
+    const pw = 36, ph = pw * (ENV.prop_photo_pickup.naturalHeight / ENV.prop_photo_pickup.naturalWidth);
     ctx.drawImage(ENV.prop_photo_pickup, px - pw * 0.5, py - ph * 0.5, pw, ph);
   }
 
