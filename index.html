@@ -1947,7 +1947,7 @@ function drawScene() {
   }
 
   for (const g of area.decor.grass) drawEnvSprite(`grass_${g.idx}`, g.x, baseGroundY + 12, g.scale, 1, 0.92);
-  for (const f of area.decor.ferns) drawEnvSprite(`fern_${f.idx}`, f.x, baseGroundY + 8, f.scale, f.flip, 0.96);
+  for (const f of area.decor.ferns) drawEnvSprite(`fern_${f.idx}`, f.x, baseGroundY + 8, f.scale * 1.45, f.flip, 0.96);
 
   // --- AREA-SPECIFIC HAND-PAINTED LANDMARKS & STORY PROPS ---
   if (areaIdx === 0) {
@@ -1994,7 +1994,7 @@ function drawScene() {
 
     // Parked Suspicious Black 4x4 SUV + Painted Warm Tailpipe Exhaust
     if (ready(ENV.black_suv)) {
-      const sw = 228, sh = Math.round(sw * (ENV.black_suv.naturalHeight / ENV.black_suv.naturalWidth));
+      const sw = 320, sh = Math.round(sw * (ENV.black_suv.naturalHeight / ENV.black_suv.naturalWidth));
       ctx.fillStyle = 'rgba(10, 12, 16, 0.56)';
       ctx.beginPath(); ctx.ellipse(1890, baseGroundY + 4, 134, 11, 0, 0, Math.PI * 2); ctx.fill();
 
