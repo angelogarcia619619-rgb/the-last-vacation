@@ -1957,7 +1957,7 @@ function drawScene() {
       drawPaintedSmoke(358, baseGroundY - ch + 26, nowMs, {
         count: 5, speed: 0.00024, driftX: 38, riseY: 96, baseScale: 0.36, maxAlpha: 0.56
       });
-      ctx.drawImage(ENV.cabin_ext, 24, baseGroundY - ch + 14, cw, ch);
+      ctx.drawImage(ENV.cabin_ext, 24, baseGroundY - ch + 6, cw, ch);
     }
 
     // Hand-painted Porch Tea Table (3 masala chai cups + folded gold-bordered red shawl)
@@ -2154,7 +2154,7 @@ function drawScene() {
   if (stripImg && stripImg.complete) {
     const sx = player.frame * CELL_W;
     const originX = -ANCHOR_X * DRAW_SCALE;
-    const originY = -BASELINE_Y * DRAW_SCALE;
+    const originY = -BASELINE_Y * DRAW_SCALE + 6;
     ctx.save();
     ctx.translate(player.x, player.y);
     ctx.scale(player.dir, 1);
